@@ -12,6 +12,7 @@ import FinancePage from "./pages/Admin/FinancePage"
 import MySubscriptionsPage from "./pages/MySubscriptions/MySubscriptionsPage"
 import ForgotPassword from "./pages/Auth/ForgotPassword"
 import ResetPassword from "./pages/Auth/ResetPassword"
+import PrivacyPolicyPage from "./pages/PrivacyPolicy/PrivacyPolicyPage"
 
 
 
@@ -34,6 +35,7 @@ function App() {
           <Route path="*" element={<h1>404 - Not Found</h1>} />
           <Route path="/auth/forgot-password" element={<ForgotPassword />} />
           <Route path="/auth/reset-password" element={<ResetPassword />} />
+          <Route path="/privacidade" element={<PrivacyPolicyPage />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>
