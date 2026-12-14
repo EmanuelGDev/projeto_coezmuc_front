@@ -23,6 +23,7 @@ export default function ShirtOrdersSection() {
     const [sizeFilter, setSizeFilter] = useState("");
     const [golaFilter, setGolaFilter] = useState("");
     const [page, setPage] = useState(1);
+    const [exporting, setExporting] = useState(false);
 
     const fetchOrders = useCallback(async () => {
         setLoading(true);
@@ -44,6 +45,29 @@ export default function ShirtOrdersSection() {
     useEffect(() => {
         void fetchOrders();
     }, [fetchOrders]);
+
+    async function exportOrders() {
+        setExporting(true);
+        try {
+            const response = await fetch(`${config.apiUrl}/shirt/export`, { credentials: "include" });
+            if (!response.ok) {
+                const result = await response.json().catch(() => null);
+                throw new Error(result?.error || "Não foi possível exportar os pedidos.");
+            }
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `pedidos-camisas-${new Date().toISOString().slice(0, 10)}.xlsx`;
+            link.click();
+            window.URL.revokeObjectURL(url);
+        } catch (exportError) {
+            setError(exportError instanceof Error ? exportError.message : "Erro ao exportar os pedidos.");
+        } finally {
+            setExporting(false);
+        }
+    }
 
     const filteredOrders = useMemo(() => {
         const query = search.trim().toLocaleLowerCase("pt-BR");
@@ -85,14 +109,20 @@ export default function ShirtOrdersSection() {
                         {filteredOrders.length} de {orders.length} pedido{orders.length !== 1 ? "s" : ""}
                     </p>
                 </div>
-                <button
-                    type="button"
-                    onClick={() => void fetchOrders()}
-                    disabled={loading}
-                    className="cursor-pointer px-4 py-2 bg-[#3D2C1E] text-[#FAF7F2] text-xs font-sans tracking-wider uppercase rounded-lg hover:bg-[#B07D4A] transition-colors disabled:opacity-50"
-                >
-                    {loading ? "Atualizando..." : "Atualizar pedidos"}
-                </button>
+                <div className="flex items-center gap-3">
+                    <div className="bg-white border border-[#E8DDD0] rounded-xl px-4 py-2 text-center min-w-24">
+                        <p className="text-[10px] font-sans tracking-widest uppercase text-[#8C7355]">Total</p>
+                        <p className="font-serif text-2xl leading-tight text-[#3D2C1E]">{orders.length}</p>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={() => void exportOrders()}
+                        disabled={exporting || orders.length === 0}
+                        className="cursor-pointer px-4 py-2 bg-[#3D2C1E] text-[#FAF7F2] text-xs font-sans tracking-wider uppercase rounded-lg hover:bg-[#B07D4A] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                        {exporting ? "Exportando..." : "Exportar para planilha"}
+                    </button>
+                </div>
             </div>
 
             <div className="bg-white border border-[#E8DDD0] rounded-xl p-4 mb-4">
@@ -201,3 +231,4 @@ export default function ShirtOrdersSection() {
         </section>
     );
 }
+
