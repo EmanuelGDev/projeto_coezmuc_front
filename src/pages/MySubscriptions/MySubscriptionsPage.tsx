@@ -73,7 +73,7 @@ export default function MySubscriptionsPage() {
               </svg>
               <p className="text-base font-serif text-[#3D2C1E]">Nenhuma inscrição encontrada.</p>
               <p className="text-sm text-[#8C7355] font-sans">
-                VocÃª ainda nÃ£o realizou nenhuma inscrição.
+                Você ainda não realizou nenhuma inscrição.
               </p>
               <button
                 onClick={() => navigate('/subscription')}
@@ -122,6 +122,12 @@ export default function MySubscriptionsPage() {
             {!shirtsLoading && !shirtsError && shirtOrders.length === 0 && (
               <div className="bg-white border border-[#E8DDD0] rounded-2xl px-8 py-8 text-center">
                 <p className="text-sm text-[#8C7355] font-sans">Seus pedidos de camisa aparecerão aqui.</p>
+                <button
+                  onClick={() => navigate('/shirt')}
+                  className="cursor-pointer mt-2 inline-block bg-[#3D2C1E] text-[#FAF7F2] font-sans text-sm tracking-widest uppercase px-6 py-3 rounded-xl hover:bg-[#B07D4A] transition-all duration-300"
+                >
+                  Fazer Pedido
+                </button>
               </div>
             )}
 
@@ -129,7 +135,10 @@ export default function MySubscriptionsPage() {
               <div className="flex flex-col gap-4">
                 {shirtOrders.map((order) => <ShirtOrderCard key={order._id} order={order} />)}
               </div>
+
             )}
+
+
           </section>
         </div>
       </div>

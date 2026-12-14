@@ -124,6 +124,7 @@ export default function ShirtOrderPage() {
                     </figure>
                 </section>
 
+                
                 <section className="max-w-2xl mx-auto bg-white border border-[#E8DDD0] rounded-2xl overflow-hidden">
                     <div className="bg-[#F5EDE0] px-6 md:px-8 py-4 border-b border-[#E8DDD0]">
                         <h2 className="font-serif text-lg text-[#3D2C1E]">Dados do pedido</h2>
@@ -215,6 +216,52 @@ export default function ShirtOrderPage() {
                             </select>
                         </div>
 
+                        <section aria-labelledby="shirt-info-heading" className="max-w-4xl mx-auto mb-8 bg-white border border-[#E8DDD0] rounded-2xl overflow-hidden">
+                    <div className="bg-[#F5EDE0] px-6 md:px-8 py-4 border-b border-[#E8DDD0]">
+                        <h2 id="shirt-info-heading" className="font-serif text-xl text-[#3D2C1E]">Informações importantes</h2>
+                    </div>
+                    <div className="px-6 md:px-8 py-6 space-y-6 font-sans text-sm text-[#6B5240] leading-relaxed">
+                        <div>
+                            <h3 className="text-xs font-sans tracking-widest uppercase text-[#8C7355] mb-3">Valores</h3>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className="rounded-xl bg-[#FAF7F2] border border-[#E8DDD0] px-4 py-3 flex items-center justify-between gap-3">
+                                    <span>Gola redonda (normal)</span>
+                                    <strong className="text-[#3D2C1E] whitespace-nowrap">R$ 40,00</strong>
+                                </div>
+                                <div className="rounded-xl bg-[#FAF7F2] border border-[#E8DDD0] px-4 py-3 flex items-center justify-between gap-3">
+                                    <span>Gola V</span>
+                                    <strong className="text-[#3D2C1E] whitespace-nowrap">R$ 45,00</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="rounded-xl border border-[#E8DDD0] bg-[#FAF7F2] p-4 space-y-2">
+                            <p>As medidas aproximadas foram repassadas pela loja (Elys Confecções) por meio de modelos.</p>
+                            <p className="font-semibold text-[#9B3D2A]">Não nos responsabilizamos pela escolha dos tamanhos, uma vez que não realizaremos trocas.</p>
+                            <p>Para outros tamanhos, entre em contato para verificar a disponibilidade.</p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="rounded-xl border border-[#E8DDD0] p-4">
+                                <h3 className="text-xs font-sans tracking-widest uppercase text-[#8C7355] mb-2">Pagamento antecipado</h3>
+                                <p>O pedido exige pagamento antecipado por depósito em conta ou PIX em nome da AME.</p>
+                                <p className="mt-2 font-semibold text-[#3D2C1E]">PIX AME: 21084157000112</p>
+                            </div>
+                            <div className="rounded-xl border border-[#E8DDD0] p-4">
+                                <h3 className="text-xs font-sans tracking-widest uppercase text-[#8C7355] mb-2">Dúvidas e outros tamanhos</h3>
+                                <p>Entre em contato pelo WhatsApp:</p>
+                                <p className="mt-2 font-semibold text-[#3D2C1E]">Ana Paula: 988154536</p>
+                                <p className="font-semibold text-[#3D2C1E]">Maristela: 988001524</p>
+                            </div>
+                        </div>
+
+                        <div className="border-l-4 border-[#B07D4A] pl-4">
+                            <p>Para confeccionar golas diferentes, a loja exige um pedido mínimo de 10 unidades por tipo de gola.</p>
+                            <p className="mt-2">Se não houver encomendas suficientes para a gola escolhida, o valor será reembolsado.</p>
+                        </div>
+                    </div>
+                </section>
+
                         <div className="pt-2">
                             <button
                                 type="submit"
@@ -237,6 +284,7 @@ export default function ShirtOrderPage() {
         </>
     );
 }
+
 
 
 

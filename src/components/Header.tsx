@@ -152,6 +152,9 @@ function DropdownItems({
         onClick={() => { navigate("/shirt"); setOpen(false); }}
         className="cursor-pointer w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition flex items-center gap-2"
       >
+        <svg className="w-4 h-4 text-[#B07D4A]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M16 3 21 6l-2 5-3-1v11H8V10l-3 1-2-5 5-3c.7 1.3 2 2 4 2s3.3-.7 4-2Z" />
+        </svg>
         Pedir camisa
       </button>
 
@@ -203,4 +206,6 @@ function DropdownItems({
     </>
   );
 }
+
+
 
