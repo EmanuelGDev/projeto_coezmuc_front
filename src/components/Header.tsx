@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+﻿import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import logo from "../assets/logo.png";
 import { useAuth } from "@/contexts/Context";
@@ -62,7 +62,7 @@ export default function Header() {
                 <span className="w-8 h-8 rounded-full bg-[#B07D4A] text-white flex items-center justify-center font-bold text-sm">
                   {user.name?.charAt(0).toUpperCase() || "U"}
                 </span>
-                {user.name?.split(" ")[0] || "Usuário"}
+                {user.name?.split(" ")[0] || "UsuÃ¡rio"}
                 <svg
                   className={`w-4 h-4 text-gray-500 transition-transform ${dropdownOpen ? "rotate-180" : ""}`}
                   fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -80,7 +80,7 @@ export default function Header() {
           )}
         </div>
 
-        {/* Mobile: hambúrguer */}
+        {/* Mobile: hambÃºrguer */}
         <button
           className="sm:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -117,12 +117,12 @@ export default function Header() {
             </button>
           ) : (
             <>
-              {/* Identificação do usuário */}
+              {/* IdentificaÃ§Ã£o do usuÃ¡rio */}
               <div className="flex items-center gap-2 px-2 py-2 text-sm text-gray-700 font-medium">
                 <span className="w-8 h-8 rounded-full bg-[#B07D4A] text-white flex items-center justify-center font-bold text-sm">
                   {user.name?.charAt(0).toUpperCase() || "U"}
                 </span>
-                {user.name?.split(" ")[0] || "Usuário"}
+                {user.name?.split(" ")[0] || "UsuÃ¡rio"}
               </div>
               <div className="border-t border-gray-100" />
               <DropdownItems user={user} navigate={navigate} setOpen={setMobileMenuOpen} onLogout={handleLogout} />
@@ -148,6 +148,13 @@ function DropdownItems({
 }) {
   return (
     <>
+      <button
+        onClick={() => { navigate("/shirt"); setOpen(false); }}
+        className="cursor-pointer w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition flex items-center gap-2"
+      >
+        Pedir camisa
+      </button>
+
       <button
         onClick={() => { navigate("/my-subscriptions"); setOpen(false); }}
         className="cursor-pointer w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition flex items-center gap-2"
@@ -196,3 +203,4 @@ function DropdownItems({
     </>
   );
 }
+

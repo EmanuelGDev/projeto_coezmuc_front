@@ -1,13 +1,16 @@
-import { useNavigate } from "react-router-dom";
+﻿import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/Context";
 import Header from "@/components/Header";
 import { SubscriptionCard } from "@/components/UserSubscriptionsModal/SubscriptionCard";
 import { useUserSubscriptions } from "@/hooks/useUserSubscriptions";
+import { useUserShirtOrders } from "@/hooks/useUserShirtOrders";
+import ShirtOrderCard from "@/components/UserSubscriptionsModal/ShirtOrderCard";
 
 export default function MySubscriptionsPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { data, loading, error } = useUserSubscriptions(user?.id ?? "");
+  const { data: shirtOrders, loading: shirtsLoading, error: shirtsError } = useUserShirtOrders(user?.id ?? "");
 
   return (
     <>
@@ -28,7 +31,7 @@ export default function MySubscriptionsPage() {
 
           <div className="inline-block mb-4">
             <span className="text-xs font-sans tracking-[0.2em] uppercase text-[#B07D4A] bg-[#F0E6D3] px-4 py-1.5 rounded-full">
-              Área do Participante
+              Area do Participante
             </span>
           </div>
           <h1 className="font-serif text-4xl md:text-5xl text-[#3D2C1E] leading-tight mb-3">
@@ -70,7 +73,7 @@ export default function MySubscriptionsPage() {
               </svg>
               <p className="text-base font-serif text-[#3D2C1E]">Nenhuma inscrição encontrada.</p>
               <p className="text-sm text-[#8C7355] font-sans">
-                Você ainda não realizou nenhuma inscrição.
+                VocÃª ainda nÃ£o realizou nenhuma inscrição.
               </p>
               <button
                 onClick={() => navigate('/subscription')}
@@ -90,6 +93,44 @@ export default function MySubscriptionsPage() {
             </div>
           )}
 
+          <section className="mt-12">
+            <div className="mb-5">
+              <h2 className="font-serif text-2xl md:text-3xl text-[#3D2C1E]">Meus pedidos de camisas</h2>
+              {!shirtsLoading && !shirtsError && (
+                <p className="text-sm text-[#8C7355] font-sans mt-1">
+                  {shirtOrders.length === 0
+                    ? "Nenhum pedido de camisa encontrado."
+                    : `${shirtOrders.length} ${shirtOrders.length === 1 ? "pedido encontrado" : "pedidos encontrados"}`}
+                </p>
+              )}
+            </div>
+
+            {shirtsLoading && (
+              <div className="flex flex-col items-center justify-center py-12 gap-4">
+                <div className="w-8 h-8 border-[3px] border-[#E8DDD0] border-t-[#B07D4A] rounded-full animate-spin" />
+                <p className="text-sm text-[#8C7355] font-sans animate-pulse">Carregando pedidos...</p>
+              </div>
+            )}
+
+            {shirtsError && !shirtsLoading && (
+              <div className="bg-white border border-[#E8DDD0] rounded-2xl px-8 py-8 text-center space-y-2">
+                <p className="text-base font-serif text-[#C0623A]">Erro ao carregar os pedidos de camisa.</p>
+                <p className="text-sm text-[#8C7355] font-sans">{shirtsError.message}</p>
+              </div>
+            )}
+
+            {!shirtsLoading && !shirtsError && shirtOrders.length === 0 && (
+              <div className="bg-white border border-[#E8DDD0] rounded-2xl px-8 py-8 text-center">
+                <p className="text-sm text-[#8C7355] font-sans">Seus pedidos de camisa aparecerão aqui.</p>
+              </div>
+            )}
+
+            {!shirtsLoading && !shirtsError && shirtOrders.length > 0 && (
+              <div className="flex flex-col gap-4">
+                {shirtOrders.map((order) => <ShirtOrderCard key={order._id} order={order} />)}
+              </div>
+            )}
+          </section>
         </div>
       </div>
     </>
