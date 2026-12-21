@@ -1,5 +1,5 @@
 ﻿// import { useAuth } from "@/contexts/Context";
-// import Header from "@/components/Header";
+ import Header from "@/components/Header";
 // import { useSubscription } from "@/hooks/useSubscription";
 // import { PersonalDataForm } from "@/components/SubscriptionPage/PersonalDataForm";
 // import { HealthDataForm } from "@/components/SubscriptionPage/HealthDataForm";
@@ -103,6 +103,8 @@
 
 export default function SubscriptionPage() {
     return (
+        <>
+        <Header />
         <main className="min-h-screen flex items-center justify-center bg-[#FAF7F2] px-4 py-12">
             <section className="max-w-xl text-center">
                 <h1 className="font-serif text-3xl md:text-4xl text-[#3D2C1E] mb-4">
@@ -113,5 +115,6 @@ export default function SubscriptionPage() {
                 </p>
             </section>
         </main>
+        </>
     );
 }
