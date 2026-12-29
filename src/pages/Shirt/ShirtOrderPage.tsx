@@ -247,7 +247,7 @@ export default function ShirtOrderPage() {
                             <div className="rounded-xl border border-[#E8DDD0] p-4">
                                 <h3 className="text-xs font-sans tracking-widest uppercase text-[#8C7355] mb-2">Dúvidas e outros tamanhos</h3>
                                 <p>Entre em contato pelo WhatsApp:</p>
-                                <p className="mt-2 font-semibold text-[#3D2C1E]">Ana Paula: 988154536</p>
+                                <p className="mt-2 font-semibold text-[#3D2C1E]">Thainy: 98806-9958</p>
                                 <p className="font-semibold text-[#3D2C1E]">Maristela: 988001524</p>
                             </div>
                         </div>
