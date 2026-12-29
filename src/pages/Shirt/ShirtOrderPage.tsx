@@ -223,20 +223,17 @@ export default function ShirtOrderPage() {
                     <div className="px-6 md:px-8 py-6 space-y-6 font-sans text-sm text-[#6B5240] leading-relaxed">
                         <div>
                             <h3 className="text-xs font-sans tracking-widest uppercase text-[#8C7355] mb-3">Valores</h3>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="space-y-2 ">
                                 <div className="rounded-xl bg-[#FAF7F2] border border-[#E8DDD0] px-4 py-3 flex items-center justify-between gap-3">
-                                    <span>Gola redonda (normal)</span>
+                                    <span>Gola redonda (normal) e Gola V</span>
                                     <strong className="text-[#3D2C1E] whitespace-nowrap">R$ 40,00</strong>
                                 </div>
-                                <div className="rounded-xl bg-[#FAF7F2] border border-[#E8DDD0] px-4 py-3 flex items-center justify-between gap-3">
-                                    <span>Gola V</span>
-                                    <strong className="text-[#3D2C1E] whitespace-nowrap">R$ 45,00</strong>
-                                </div>
+
                             </div>
                         </div>
 
                         <div className="rounded-xl border border-[#E8DDD0] bg-[#FAF7F2] p-4 space-y-2">
-                            <p>As medidas aproximadas foram repassadas pela loja (Elys Confecções) por meio de modelos.</p>
+                            <p>As medidas aproximadas foram repassadas pela loja por meio de modelos.</p>
                             <p className="font-semibold text-[#9B3D2A]">Não nos responsabilizamos pela escolha dos tamanhos, uma vez que não realizaremos trocas.</p>
                             <p>Para outros tamanhos, entre em contato para verificar a disponibilidade.</p>
                         </div>
@@ -244,8 +241,8 @@ export default function ShirtOrderPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="rounded-xl border border-[#E8DDD0] p-4">
                                 <h3 className="text-xs font-sans tracking-widest uppercase text-[#8C7355] mb-2">Pagamento antecipado</h3>
-                                <p>O pedido exige pagamento antecipado por depósito em conta ou PIX em nome da AME.</p>
-                                <p className="mt-2 font-semibold text-[#3D2C1E]">PIX AME: 21084157000112</p>
+                                <p>O pedido exige pagamento antecipado por depósito em conta ou PIX em nome de Francisca Helena da Silva Dutra, Banco Sicoob.</p>
+                                <p className="mt-2 font-semibold text-[#3D2C1E]">PIX: 33988343711</p>
                             </div>
                             <div className="rounded-xl border border-[#E8DDD0] p-4">
                                 <h3 className="text-xs font-sans tracking-widest uppercase text-[#8C7355] mb-2">Dúvidas e outros tamanhos</h3>
@@ -255,10 +252,7 @@ export default function ShirtOrderPage() {
                             </div>
                         </div>
 
-                        <div className="border-l-4 border-[#B07D4A] pl-4">
-                            <p>Para confeccionar golas diferentes, a loja exige um pedido mínimo de 10 unidades por tipo de gola.</p>
-                            <p className="mt-2">Se não houver encomendas suficientes para a gola escolhida, o valor será reembolsado.</p>
-                        </div>
+                       
                     </div>
                 </section>
 

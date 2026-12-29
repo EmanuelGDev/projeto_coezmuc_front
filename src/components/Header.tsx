@@ -41,9 +41,9 @@ export default function Header() {
         <div className="hidden sm:flex items-center gap-3">
           <button
             className="cursor-pointer px-4 py-2 text-sm font-medium text-white bg-[#B07D4A] rounded-lg hover:bg-[#3D2C1E] transition"
-            onClick={() => navigate(user ? "/subscription" : "/auth/login")}
+            onClick={() => navigate(user ? "/shirt" : "/auth/login")}
           >
-            Faça sua inscrição
+            Peça sua camisa
           </button>
 
           {!user ? (
@@ -122,7 +122,7 @@ export default function Header() {
                 <span className="w-8 h-8 rounded-full bg-[#B07D4A] text-white flex items-center justify-center font-bold text-sm">
                   {user.name?.charAt(0).toUpperCase() || "U"}
                 </span>
-                {user.name?.split(" ")[0] || "UsuÃ¡rio"}
+                {user.name?.split(" ")[0] || "Usuário"}
               </div>
               <div className="border-t border-gray-100" />
               <DropdownItems user={user} navigate={navigate} setOpen={setMobileMenuOpen} onLogout={handleLogout} />
