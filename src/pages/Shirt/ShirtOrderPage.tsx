@@ -117,7 +117,7 @@ export default function ShirtOrderPage() {
                     <figure className="overflow-hidden rounded-2xl border border-[#E8DDD0] bg-white shadow-sm">
                         <img
                             src={shirtBackImage}
-                            alt="Costas da camisa COEZMUC"
+                            alt="Costas da camisa"
                             className="block w-full aspect-square object-cover"
                         />
                         <figcaption className="px-4 py-3 text-center text-sm font-sans text-[#8C7355]">Costas</figcaption>
