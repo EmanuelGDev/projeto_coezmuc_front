@@ -38,7 +38,7 @@ export default function CtaSection() {
             As vagas são limitadas. Garanta já a sua inscrição.
           </p>
           <p className="text-[#8C7355] text-lg font-sans">
-            Inscrições até 31 de Dezembro de 2026
+            Inscrições até 20 de Dezembro de 2026
           </p>
         </div>
 

@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+﻿import Header from "@/components/Header";
 import { useEffect, useState } from "react";
 import SubscriptionModal from "@/components/AdminComponents/SubscriptionModal";
 
@@ -6,6 +6,7 @@ import type { Subscription } from "../../../types/subscription";
 import { config } from "@/config/env";
 import { useSubscriptionFilters } from "@/hooks/useSubscriptionsFilter";
 import FilterBar from "@/components/AdminComponents/FilterBar";
+import ShirtOrdersSection from "@/components/AdminComponents/ShirtOrdersSection";
 
 interface ApiResponse {
   data: Subscription[];
@@ -54,6 +55,7 @@ export default function AdminPage() {
   const [subscription, setSubscription] = useState<Subscription | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [activeSection, setActiveSection] = useState<"subscriptions" | "shirts">("subscriptions");
 
   const {
     filters,
@@ -73,7 +75,7 @@ export default function AdminPage() {
       const result: ApiResponse = await response.json();
       setSubscriptions(result.data);
     } catch (error) {
-      console.error("Erro ao buscar inscrições:", error);
+      console.error("Erro ao buscar inscriÃ§Ãµes:", error);
     } finally {
       setLoading(false);
     }
@@ -137,7 +139,29 @@ export default function AdminPage() {
     <>
       <Header />
       <div className="min-h-screen bg-[#FAF7F2] px-4 py-10 md:px-8">
+        <div className="max-w-7xl mx-auto flex gap-2 mb-8" role="tablist" aria-label="Seções administrativas">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeSection === "subscriptions"}
+            onClick={() => setActiveSection("subscriptions")}
+            className={`px-5 py-2.5 rounded-lg text-sm font-sans transition-colors ${activeSection === "subscriptions" ? "bg-[#3D2C1E] text-[#FAF7F2]" : "bg-white border border-[#E8DDD0] text-[#8C7355] hover:bg-[#F0E6D3]"}`}
+          >
+            Inscrições
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeSection === "shirts"}
+            onClick={() => setActiveSection("shirts")}
+            className={`px-5 py-2.5 rounded-lg text-sm font-sans transition-colors ${activeSection === "shirts" ? "bg-[#3D2C1E] text-[#FAF7F2]" : "bg-white border border-[#E8DDD0] text-[#8C7355] hover:bg-[#F0E6D3]"}`}
+          >
+            Pedidos de camisas
+          </button>
+        </div>
 
+        {activeSection === "subscriptions" ? (
+          <>
         {/* Page header */}
         <div className="max-w-7xl mx-auto mb-8">
           <span className="inline-block text-xs font-sans tracking-[0.2em] uppercase text-[#B07D4A] bg-[#F0E6D3] px-4 py-1.5 rounded-full mb-3">
@@ -149,7 +173,7 @@ export default function AdminPage() {
                 Lista de Inscrições
               </h1>
               <p className="text-[#8C7355] text-sm font-sans mt-1">
-                {subscriptions.length} inscrição{subscriptions.length !== 1 ? "s" : ""} no total
+                {subscriptions.length} inscrição{subscriptions.length !== 1 ? "(s)" : ""} no total
               </p>
             </div>
             <button
@@ -258,7 +282,7 @@ export default function AdminPage() {
           {totalPages > 1 && (
             <div className="flex items-center justify-between mt-4">
               <p className="text-xs text-[#8C7355] font-sans">
-                Mostrando {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, processed.length)} de {processed.length}
+                Mostrando {(page - 1) * PAGE_SIZE + 1}â€“{Math.min(page * PAGE_SIZE, processed.length)} de {processed.length}
               </p>
               <div className="flex items-center gap-1">
                 <button
@@ -266,7 +290,7 @@ export default function AdminPage() {
                   disabled={page === 1}
                   className="px-3 py-1.5 text-xs font-sans border border-[#E8DDD0] rounded-lg text-[#8C7355] hover:bg-[#F0E6D3] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
-                  ← Anterior
+                  â† Anterior
                 </button>
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map(p => (
                   <button
@@ -285,7 +309,7 @@ export default function AdminPage() {
                   disabled={page === totalPages}
                   className="px-3 py-1.5 text-xs font-sans border border-[#E8DDD0] rounded-lg text-[#8C7355] hover:bg-[#F0E6D3] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
-                  Próxima →
+                  Proxima
                 </button>
               </div>
             </div>
@@ -299,7 +323,7 @@ export default function AdminPage() {
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div>
                   <p className="font-serif text-base text-[#3D2C1E] leading-snug">{sub.personalData.name}</p>
-                  <p className="text-xs text-[#8C7355] font-sans mt-0.5">{sub.personalData.city} · {sub.personalData.age} anos</p>
+                  <p className="text-xs text-[#8C7355] font-sans mt-0.5">{sub.personalData.city} Â· {sub.personalData.age} anos</p>
                 </div>
                 <StatusBadge status={sub.status.subscriptionStatus} />
               </div>
@@ -345,7 +369,7 @@ export default function AdminPage() {
                 disabled={page === 1}
                 className="px-3 py-1.5 text-xs font-sans border border-[#E8DDD0] rounded-lg text-[#8C7355] hover:bg-[#F0E6D3] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
-                ← Anterior
+                â† Anterior
               </button>
               <p className="text-xs text-[#8C7355] font-sans">{page} / {totalPages}</p>
               <button
@@ -353,15 +377,19 @@ export default function AdminPage() {
                 disabled={page === totalPages}
                 className="px-3 py-1.5 text-xs font-sans border border-[#E8DDD0] rounded-lg text-[#8C7355] hover:bg-[#F0E6D3] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
-                Próxima →
+                Proxima
               </button>
             </div>
           )}
         </div>
 
+          </>
+        ) : (
+          <ShirtOrdersSection />
+        )}
       </div>
 
-      <SubscriptionModal
+      {activeSection === "subscriptions" && <SubscriptionModal
         subscription={subscription}
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
@@ -370,7 +398,8 @@ export default function AdminPage() {
             prev.map((s) => (s._id === updated._id ? updated : s))
           )
         }
-      />
+      />}
     </>
   );
 }
+
